@@ -1,0 +1,75 @@
+import boto3
+from datetime import datetime, timezone
+import argparse
+import logging
+import boto3
+from typing import Optional, List
+
+logger = logging.getLogger(__name__)
+
+
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Retrieves an S3 object using its web url"
+    )
+    parser.add_argument(
+        "-d",
+        "--definition",
+        type=str,
+        required=True,
+        help="The task definition to check",
+    )
+    parser.add_argument(
+        "-p", "--profile", type=str, required=True, help="The AWS Profile to use"
+    )
+    parser.add_argument(
+        "-r",
+        "--region",
+        type=str,
+        required=False,
+        default="us-west-2",
+        help="The AWS region",
+    )
+    args = parser.parse_args(argv)
+    return args
+
+
+def delete_image(session: boto3.Session, definition: str):
+    ecs = session.client("ecs")
+    ecr = session.client("ecr")
+
+    definition = ecs.describe_task_definition(taskDefinition=definition)
+
+    for container in definition["taskDefinition"]["containerDefinitions"]:
+        repo, img_tag = container["image"].split(":")
+        repo_name = "/".join(repo.split("/")[1:])
+        logger.info(f"Describing images with tag '{img_tag}' in repo '{repo_name}'")
+        imgs = ecr.describe_images(
+            repositoryName=repo_name,
+            imageIds=[
+                {"imageTag": img_tag},
+            ],
+        )
+
+        image_pushed_at = imgs["imageDetails"][0]["imagePushedAt"]
+
+        if (datetime.now(timezone.utc) - image_pushed_at).days >= 180:
+            logger.info(f"Deleting image {img_tag} from repo {repo}")
+
+            try:
+                ecr.batch_delete_image(
+                    repositoryName=repo_name, imageIds=[{"imageTag": img_tag}]
+                )
+            except Exception:
+                logger.exception("Caught exception while deleting image: ")
+
+
+def main(argv: Optional[List[str]] = None):
+    args = parse_args(argv)
+    session = boto3.Session(profile_name=args.profile, region_name=args.region)
+
+    delete_image(session, args.definition)
+
+
+if __name__ == "__main__":
+    main()
