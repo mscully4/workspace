@@ -1,2 +1,5 @@
 secrets/
 .zshrc.local
+skills/
+.mypy_cache
+.claude
