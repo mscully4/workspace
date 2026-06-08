@@ -107,7 +107,27 @@ source $ZSH/oh-my-zsh.sh
 
 export PATH="$HOME/.npm-global/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/workspace/bin:$PATH"
 
-# Google Cloud SDK
-if [ -f '/home/mjscully/google-cloud-sdk/path.zsh.inc' ]; then . '/home/mjscully/google-cloud-sdk/path.zsh.inc'; fi
-if [ -f '/home/mjscully/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/mjscully/google-cloud-sdk/completion.zsh.inc'; fi
+# APIs
+export DEEPSEEK_API_KEY="$(tr -d '\n' < ~/workspace/secrets/deepseek_api_key.txt)"
+export HASSIO_URL="http://localhost:8123"
+export HASSIO_TOKEN="$(tr -d '\n' < ~/workspace/secrets/homeassistant-access-token.txt)"
+export ZEROENTROPY_API_KEY="$(tr -d '\n' < ~/workspace/secrets/zeroentropy_api_key.txt)"
+export REQUESTY_API_KEY="$(tr -d '\n' < ~/workspace/secrets/requesty_api_key.txt)"
+
+# Use DeepSeek for Claude Code
+#export ANTHROPIC_BASE_URL=https://router.requesty.ai
+#export ANTHROPIC_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
+#export ANTHROPIC_DEFAULT_OPUS_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
+#export ANTHROPIC_DEFAULT_SONNET_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
+#export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Flash
+#export CLAUDE_CODE_SUBAGENT_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Flash
+#export CLAUDE_CODE_EFFORT_LEVEL=high
+#export ANTHROPIC_AUTH_TOKEN=$REQUESTY_API_KEY
+
+eval "$(direnv hook zsh)"
+
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
+
+
