@@ -109,12 +109,16 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 export PATH="$HOME/workspace/bin:$PATH"
 
-# APIs
-export DEEPSEEK_API_KEY="$(tr -d '\n' < ~/workspace/secrets/deepseek_api_key.txt)"
+# APIs — a machine may not have every key file, so skip any that are absent
+# rather than erroring on every shell startup.
+_export_secret() { [ -f "$2" ] && export "$1"="$(tr -d '\n' < "$2")" }
+
+_export_secret DEEPSEEK_API_KEY    ~/workspace/secrets/deepseek_api_key.txt
+_export_secret ZEROENTROPY_API_KEY ~/workspace/secrets/zeroentropy_api_key.txt
+_export_secret REQUESTY_API_KEY    ~/workspace/secrets/requesty_api_key.txt
+_export_secret HASSIO_TOKEN        ~/workspace/secrets/homeassistant-access-token.txt
+
 export HASSIO_URL="http://localhost:8123"
-export HASSIO_TOKEN="$(tr -d '\n' < ~/workspace/secrets/homeassistant-access-token.txt)"
-export ZEROENTROPY_API_KEY="$(tr -d '\n' < ~/workspace/secrets/zeroentropy_api_key.txt)"
-export REQUESTY_API_KEY="$(tr -d '\n' < ~/workspace/secrets/requesty_api_key.txt)"
 
 # Use DeepSeek for Claude Code
 #export ANTHROPIC_BASE_URL=https://router.requesty.ai
