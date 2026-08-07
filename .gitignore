@@ -2,5 +2,14 @@ secrets/
 .zshrc.local
 /skills/
 .mypy_cache
+
+# Claude Code local state. '.claude' does not cover '.claude.json' —
+# that file holds customApiKeyResponses and per-project history.
 .claude
+.claude.json
+
+# Skills are machine-local and not versioned. The four skills already
+# tracked below this rule stay tracked; git ignores .gitignore for
+# files already in the index.
+claude/skills/
 claude/skills/plaid/state.json
