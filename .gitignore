@@ -3,3 +3,4 @@ secrets/
 /skills/
 .mypy_cache
 .claude
+claude/skills/plaid/state.json
