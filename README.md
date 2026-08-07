@@ -1,5 +1,7 @@
 # Workspace
 
+Some stuff that makes life easier :)
+
 Personal dotfiles and scripts. Each machine gets its own branch (`remote`, `staging`, etc.) with a shared base on `master`.
 
 ## Structure
@@ -8,8 +10,7 @@ Personal dotfiles and scripts. Each machine gets its own branch (`remote`, `stag
 .zshrc              # Shared shell config (symlink to ~/.zshrc)
 .zshrc.local        # Machine-specific overrides — gitignored, created per machine
 .tmux.conf          # tmux config (symlink to ~/.tmux.conf)
-bin/                # Wrapper scripts for Claude Code with different backends
-envs/               # Environment variable profiles for Claude backends
+claude/             # Claude Code config (mcp.json) and skills
 scripts/            # Utility scripts (AWS, etc.)
 secrets/            # API keys as plaintext files — gitignored
 vscode/             # VS Code keybindings per platform (linux, mac)
@@ -47,7 +48,6 @@ All scripts use boto3 and accept `-p <aws-profile>`.
 
 ## Claude Backends
 
-`bin/` contains wrapper scripts that launch `claude` with a specific model backend:
-
-- `claude-deepseek` — DeepSeek via api.deepseek.com
-- `claude-requesty` — DeepSeek via Requesty router
+Aliases in `~/.zshrc.local` launch `claude` against a specific model backend
+(e.g. DeepSeek via api.deepseek.com). Keep them machine-local — they reference
+absolute paths and API keys from `secrets/`.
