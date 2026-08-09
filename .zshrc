@@ -103,32 +103,13 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-[[ ! -e ~/.claude/skills ]] && ln -s ~/workspace/skills ~/.claude/skills
-
 export PATH="$HOME/.npm-global/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
-export PATH="$HOME/workspace/bin:$PATH"
 
-# APIs — a machine may not have every key file, so skip any that are absent
-# rather than erroring on every shell startup.
+# Secret loading. Skips any key file that is absent, so a machine only needs
+# the keys it actually uses. Called from .zshrc.local — each machine declares
+# its own keys and where they live.
 _export_secret() { [ -f "$2" ] && export "$1"="$(tr -d '\n' < "$2")" }
-
-_export_secret DEEPSEEK_API_KEY    ~/workspace/secrets/deepseek_api_key.txt
-_export_secret ZEROENTROPY_API_KEY ~/workspace/secrets/zeroentropy_api_key.txt
-_export_secret REQUESTY_API_KEY    ~/workspace/secrets/requesty_api_key.txt
-_export_secret HASSIO_TOKEN        ~/workspace/secrets/homeassistant-access-token.txt
-
-export HASSIO_URL="http://localhost:8123"
-
-# Use DeepSeek for Claude Code
-#export ANTHROPIC_BASE_URL=https://router.requesty.ai
-#export ANTHROPIC_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
-#export ANTHROPIC_DEFAULT_OPUS_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
-#export ANTHROPIC_DEFAULT_SONNET_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Pro
-#export ANTHROPIC_DEFAULT_HAIKU_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Flash
-#export CLAUDE_CODE_SUBAGENT_MODEL=deepinfra/deepseek-ai/DeepSeek-V4-Flash
-#export CLAUDE_CODE_EFFORT_LEVEL=high
-#export ANTHROPIC_AUTH_TOKEN=$REQUESTY_API_KEY
 
 eval "$(direnv hook zsh)"
 
